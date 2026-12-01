@@ -1,0 +1,31 @@
+name: Build PhantomLocation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: brew install ldid dpkg make
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks"
+          mkdir -p "$HOME/theos/sdks"
+          cp -R "$RUNNER_TEMP/theos-sdks/iPhoneOS16.5.sdk" "$HOME/theos/sdks/"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+      - name: Build
+        run: gmake package FINALPACKAGE=1 TARGET=iphone:clang:16.5:15.0
+      - name: Inspect
+        run: |
+          for p in packages/*.deb; do dpkg-deb -I "$p"; dpkg-deb -c "$p"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhantomLocation-rootless
+          path: packages/*.deb
+          if-no-files-found: error
