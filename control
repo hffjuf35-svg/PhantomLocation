@@ -1,0 +1,9 @@
+Package: com.example.phantomlocation
+Name: PhantomLocation
+Version: 0.2.1
+Architecture: iphoneos-arm64
+Description: Experimental Core Location substitution prototype
+Maintainer: Local Build
+Author: Local Build
+Section: Tweaks
+Depends: ellekit, preferenceloader
