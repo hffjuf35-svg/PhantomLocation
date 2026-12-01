@@ -56,7 +56,7 @@ static NSMutableDictionary *prefs(void) {
     if (!_specifiers) {
         PSSpecifier *toggle = [PSSpecifier preferenceSpecifierNamed:@"Enabled" target:self set:@selector(setEnabled:specifier:) get:@selector(enabled:) detail:nil cell:PSSwitchCell edit:nil];
         PSSpecifier *map = [PSSpecifier preferenceSpecifierNamed:@"Choose location" target:self set:NULL get:NULL detail:PhantomMap.class cell:PSLinkCell edit:nil];
-        _specifiers = @[toggle,map];
+        _specifiers = [@[toggle,map] mutableCopy];
     }
     return _specifiers;
 }
