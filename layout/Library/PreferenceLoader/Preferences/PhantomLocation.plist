@@ -1,0 +1,1 @@
+{ entry = { bundle = PhantomPrefs; cell = PSLinkCell; detail = PhantomController; isController = 1; label = PhantomLocation; }; }
